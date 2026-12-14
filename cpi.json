@@ -1,181 +1,167 @@
 {
-  "generatedAt": "2026-11-16T23:05:49.802Z",
-  "referenceMonth": "2026-09",
-  "referenceMonthLabel": "September 2026",
-  "yoyGap": {
-    "latestMonth": "2026-10",
-    "latestMonthLabel": "October 2026",
-    "missingMonthLabel": "October 2025"
-  },
+  "generatedAt": "2026-12-14T04:49:50.195Z",
+  "referenceMonth": "2026-11",
+  "referenceMonthLabel": "November 2026",
   "headline": {
     "yoy": 3.7,
-    "mom": 0.6,
-    "momAnnualized": 8.1
+    "mom": -0.1,
+    "momAnnualized": -1
   },
   "core": {
-    "yoy": 2.6,
-    "mom": 0.3,
-    "momAnnualized": 4.1
+    "yoy": 2.9,
+    "mom": 0.2,
+    "momAnnualized": 3
   },
   "categories": {
     "groceries": {
-      "yoy": 1.8
+      "yoy": 3.1
     },
     "dining": {
-      "yoy": 3.5
+      "yoy": 3.9
     },
     "shelter": {
-      "yoy": 3.2
+      "yoy": 3.7
     },
     "energy": {
-      "yoy": 6.2
+      "yoy": 5
     },
     "gas": {
-      "yoy": 34.2
+      "yoy": 22.2
     },
     "healthcare": {
-      "yoy": 1.5
+      "yoy": 1.6
     },
     "tuition": {
       "yoy": 3.8
     },
     "apparel": {
-      "yoy": 3.4
+      "yoy": 3.8
     },
     "recreation": {
-      "yoy": 2.8
+      "yoy": 4.3
     },
     "other": {
-      "yoy": 3.2
+      "yoy": 3.6
     }
   },
   "avgPrices": {
     "APU0000708111": {
-      "current": 2.272,
-      "yearAgo": 3.488
+      "current": 2.301,
+      "yearAgo": 2.86
     },
     "APU0000703112": {
-      "current": 6.792,
-      "yearAgo": 6.323
+      "current": 6.761,
+      "yearAgo": 6.54
     },
     "APU0000706111": {
-      "current": 2.064,
-      "yearAgo": 2.061
+      "current": 2.014,
+      "yearAgo": 2.044
     },
     "APU0000704111": {
-      "current": 6.756,
-      "yearAgo": 7.29
+      "current": 6.359,
+      "yearAgo": 6.928
     },
     "APU0000709112": {
-      "current": 4.106,
-      "yearAgo": 4.129
+      "current": 4.187,
+      "yearAgo": 3.997
     },
     "APU0000FS1101": {
-      "current": 3.959,
-      "yearAgo": 4.787
+      "current": 3.727,
+      "yearAgo": 4.31
     },
     "APU0000710212": {
-      "current": 6.133,
-      "yearAgo": 6.049
+      "current": 5.783,
+      "yearAgo": 5.636
     },
     "APU0000702111": {
-      "current": 1.83,
-      "yearAgo": 1.867
+      "current": 1.875,
+      "yearAgo": 1.79
     },
     "APU0000701111": {
-      "current": 0.545,
-      "yearAgo": 0.563
+      "current": 0.525,
+      "yearAgo": 0.552
     },
     "APU0000701312": {
-      "current": 1.118,
-      "yearAgo": 1.06
+      "current": 1.115,
+      "yearAgo": 1.065
     },
     "APU0000715211": {
-      "current": 1.019,
-      "yearAgo": 1.042
+      "current": 0.933,
+      "yearAgo": 0.991
     },
     "APU0000711211": {
-      "current": 0.656,
-      "yearAgo": 0.67
+      "current": 0.645,
+      "yearAgo": 0.664
     },
     "APU0000712311": {
-      "current": 1.992,
-      "yearAgo": 1.91
+      "current": 2.532,
+      "yearAgo": 1.828
     },
     "APU0000712112": {
-      "current": 0.989,
-      "yearAgo": 1.014
+      "current": 0.957,
+      "yearAgo": null
     },
     "APU0000717311": {
-      "current": 9.332,
-      "yearAgo": 9.139
+      "current": 9.329,
+      "yearAgo": 9.258
     },
     "APU0000FJ4101": {
-      "current": 1.578,
-      "yearAgo": 1.533
+      "current": 1.646,
+      "yearAgo": 1.556
     },
     "APU0000FN1101": {
-      "current": 2.273,
-      "yearAgo": 2.234
+      "current": 2.097,
+      "yearAgo": 2.093
     },
     "APU000074714": {
-      "current": 4.482,
-      "yearAgo": 3.339
+      "current": 3.948,
+      "yearAgo": 3.228
     },
     "APU000074717": {
-      "current": 6.331,
-      "yearAgo": 3.73
+      "current": 6.253,
+      "yearAgo": 3.911
     },
     "APU000072610": {
-      "current": 0.196,
-      "yearAgo": 0.188
+      "current": 0.194,
+      "yearAgo": 0.189
     },
     "APU000072620": {
-      "current": 1.7,
-      "yearAgo": 1.613
+      "current": 1.698,
+      "yearAgo": 1.639
     }
   },
   "altMeasures": {
     "corePce": {
-      "yoy": 3.1
+      "yoy": 3.3
     },
     "medianCpi": {
-      "yoy": 2.8
+      "yoy": 3
     },
     "trimmedCpi": {
-      "yoy": 2.9
+      "yoy": 3
     },
     "stickyCpi": {
-      "yoy": 3.1
+      "yoy": 3.2
     },
     "trimmedPce": {
-      "yoy": 2.3
+      "yoy": 2.4
     }
   },
   "weeklyPrices": {
     "gasoline": {
-      "current": 3.995,
-      "yearAgo": 3.056,
-      "asOf": "2026-11-09",
-      "asOfLabel": "Nov 9, 2026"
+      "current": 3.464,
+      "yearAgo": 2.94,
+      "asOf": "2026-12-07",
+      "asOfLabel": "Dec 7, 2026"
     },
     "diesel": {
-      "current": 6.127,
-      "yearAgo": 3.837,
-      "asOf": "2026-11-09",
-      "asOfLabel": "Nov 9, 2026"
+      "current": 5.286,
+      "yearAgo": 3.665,
+      "asOf": "2026-12-07",
+      "asOfLabel": "Dec 7, 2026"
     }
   },
   "trend": [
-    {
-      "month": "Oct 25",
-      "headline": null,
-      "gap": true
-    },
-    {
-      "month": "Nov 25",
-      "headline": 2.7
-    },
     {
       "month": "Dec 25",
       "headline": 2.7
@@ -215,87 +201,98 @@
     {
       "month": "Sep 26",
       "headline": 3.7
+    },
+    {
+      "month": "Oct 26",
+      "headline": null,
+      "gap": true
+    },
+    {
+      "month": "Nov 26",
+      "headline": 3.7
     }
   ],
   "lines": {
     "rent": {
-      "yoy": 2.781759
+      "yoy": 3.032497
     },
     "upkeep": {
-      "yoy": 1.554963
+      "yoy": 1.500547
     },
     "groceries": {
-      "yoy": 1.80862
+      "yoy": 3.062869
     },
     "dining": {
-      "yoy": 3.458805
+      "yoy": 3.863875
     },
     "gasoline": {
-      "yoy": 34.169716
+      "yoy": 22.226527
     },
     "carIns": {
-      "yoy": -4.982857
+      "yoy": -4.982857,
+      "stale": true
     },
     "carUpkeep": {
-      "yoy": 5.791669
+      "yoy": 6.535452
     },
     "transit": {
-      "yoy": -0.980476
+      "yoy": -1.309235
     },
     "electric": {
-      "yoy": 4.366981
+      "yoy": 3.735688
     },
     "heatGas": {
-      "yoy": 4.974417
+      "yoy": 3.459033
     },
     "heatOil": {
-      "yoy": 74.176447
+      "yoy": 51.937453
     },
     "daycare": {
-      "yoy": 3.132968
+      "yoy": 3.323221
     },
     "tuition": {
-      "yoy": 3.997223
+      "yoy": 3.745467
     },
     "clothing": {
-      "yoy": 3.410769
+      "yoy": 3.779968
     },
     "fun": {
-      "yoy": 2.839375
+      "yoy": 4.250786
     },
     "exShelter": {
-      "yoy": 4.019365
+      "yoy": 3.680849
     },
     "doctor": {
-      "yoy": -0.288599
+      "yoy": 0.302478
     }
   },
   "basket": {
-    "month": "2026-09",
+    "month": "2026-11",
     "weights": {
-      "housing": 35.237743,
-      "groceries": 8.161187,
-      "dining": 5.285393,
-      "energy": 3.431948,
-      "gasoline": 4.080405,
-      "health": 8.190647,
-      "clothing": 2.48934,
-      "fun": 5.056647
+      "housing": 35.484865,
+      "groceries": 8.229129,
+      "dining": 5.344467,
+      "energy": 3.412404,
+      "gasoline": 3.603906,
+      "health": 8.226736,
+      "clothing": 2.400208,
+      "fun": 5.103318
     },
     "rates": {
-      "housing": 3.223618,
-      "groceries": 1.80862,
-      "dining": 3.458805,
-      "energy": 6.164437,
-      "gasoline": 34.169716,
-      "health": 1.503442,
-      "clothing": 3.410769,
-      "fun": 2.839375
+      "housing": 3.671108,
+      "groceries": 3.062869,
+      "dining": 3.863875,
+      "energy": 5.042094,
+      "gasoline": 22.226527,
+      "health": 1.616676,
+      "clothing": 3.779968,
+      "fun": 4.250786
     },
-    "restWeight": 28.06669,
-    "residualYoy": 2.182183,
-    "headlineYoy": 3.737685,
+    "restWeight": 28.194969,
+    "residualYoy": 2.178442,
+    "headlineYoy": 3.677011,
     "personalRestWeight": 17.909439,
-    "personalRestYoy": 3.100063
+    "personalRestYoy": 3.100063,
+    "personalRestStale": true
   }
 }
