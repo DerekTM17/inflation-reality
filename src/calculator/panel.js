@@ -51,6 +51,8 @@ export function panelModel({ mode, rows, headlinePct, exShelterPct = null, refer
 
   const result = computeResult(rows);
   const basisText = personal ? basis(answers) : null;
+  const mixedMonths = personal && rows.some(r => r.stale && r.monthly > 0);
+  const freshness = mixedMonths ? "Provisional estimate — includes older price data, not a complete current-month comparison." : null;
 
   if (result.totalAnnual === 0) {
     const dataMissing = result.lines.length === 0 && result.excluded.some((r) => r.missing === "data");
@@ -74,7 +76,7 @@ export function panelModel({ mode, rows, headlinePct, exShelterPct = null, refer
     ? { pct: exShelterPct, line: `Prices other than housing ${movePhrase(exShelterPct)}.`, name: "prices other than housing", label: "Outside housing" }
     : { pct: headlinePct, line: nationalLine, name: "the national rate", label: "National" };
   const ratesLine = personal && result.rate != null
-    ? `Your costs ${movePhrase(result.rate)}. ${yard.line}`.trim()
+    ? `${mixedMonths ? 'Provisional estimate' : 'Your costs'} ${movePhrase(result.rate)}. ${yard.line}`.trim()
     : nationalLine;
 
   const dollars = allocateRounded(result.lines.map((l) => l.extra), total);
@@ -97,7 +99,7 @@ export function panelModel({ mode, rows, headlinePct, exShelterPct = null, refer
   const rest = display.find((r) => r.quiet) ?? null;
 
   let compare = null;
-  if (personal && result.rate != null && yard.pct != null) {
+  if (personal && !mixedMonths && result.rate != null && yard.pct != null) {
     const [you, us] = barGeometry([result.rate, yard.pct]);
     compare = {
       you: { text: formatRate(result.rate), bar: you },
@@ -114,8 +116,9 @@ export function panelModel({ mode, rows, headlinePct, exShelterPct = null, refer
     zero: false,
     total,
     compare,
-    verdict: personal ? verdict(result, yard.pct, yard.name) : null,
+    verdict: personal && !mixedMonths ? verdict(result, yard.pct, yard.name) : null,
     basis: basisText,
+    ...(freshness ? { freshness } : {}),
     main,
     rest,
   };
@@ -150,6 +153,9 @@ export function finePrint({ mode, rows, data }) {
   } else {
     const stale = list.filter((r) => r.stale).map((r) => r.label.toLowerCase());
     if (stale.length > 0) out.push(`Using the last known value for ${joinAnd(stale)}.`);
+    if (data.basket.personalRestSourceGap === "bls-car-insurance-2025-11" || data.lines.carIns?.sourceGap === "bls-car-insurance-2025-11") {
+      out.push("BLS did not publish a November 2025 motor vehicle insurance index. The November 2026 annual insurance change and a fully current personal Everything else rate cannot be calculated; older estimates are not November 2026 observations.");
+    }
     const missing = list.filter((r) => r.missing === "data").map((r) => r.label.toLowerCase());
     if (missing.length > 0) {
       out.push(`No recent price data for ${joinAnd(missing)}, so ${missing.length === 1 ? "it is" : "they are"} left out.`);

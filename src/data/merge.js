@@ -53,6 +53,7 @@ export function buildViewData(catalog, dynamic) {
       source: l.source,
       yoy: dynamic.lines?.[l.id]?.yoy ?? null,
       stale: dynamic.lines?.[l.id]?.stale ?? false,
+      ...(dynamic.lines?.[l.id]?.sourceGap ? { sourceGap: dynamic.lines[l.id].sourceGap } : {}),
     }]),
   );
 
@@ -72,6 +73,7 @@ export function buildViewData(catalog, dynamic) {
     personalRestWeight: b.personalRestWeight ?? null,
     personalRestYoy: b.personalRestYoy ?? null,
     personalRestStale: b.personalRestStale ?? false,
+    ...(b.personalRestSourceGap ? { personalRestSourceGap: b.personalRestSourceGap } : {}),
     headlineYoy: b.headlineYoy ?? null,
     stale: b.stale ?? false,
   };
