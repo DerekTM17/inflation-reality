@@ -247,3 +247,14 @@ test("answerSentence lower: the Average amount continues the lead-in", () => {
   assert.equal(answerSentence(-120, { lower: true }), "about $120 less a year");
   assert.equal(answerSentence(0, { lower: true }), "about the same as a year ago");
 });
+
+
+test("published gap makes personal result provisional and removes definitive benchmark", () => {
+ const data = fakeData({basket:{personalRestStale:true,personalRestSourceGap:"bls-car-insurance-2025-11"}});
+ const answers = answersWith({answered:{home:"rent"}});
+ const model = personalModel(answers,data);
+ assert.match(model.freshness,/Provisional estimate/);
+ assert.equal(model.compare,null);
+ assert.equal(model.verdict,null);
+ assert.match(finePrint({mode:"personal",rows:personalRows(answers,data),data}).join(" "),/November 2025 motor vehicle insurance/);
+});

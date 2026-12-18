@@ -7,6 +7,7 @@
 // sheet's math columns keep full precision so they reproduce the panel.
 
 import { computeResult } from "../calculator/model.js";
+import { finePrint } from "../calculator/panel.js";
 import { monthLabel, round1 } from "../calculator/format.js";
 import { METHOD, CAVEATS, LINE_GUIDE, LINE_GUIDE_INTRO, SOURCE_LINKS, seriesGroups } from "./sources.js";
 import { pctChange } from "./prices.js";
@@ -42,14 +43,18 @@ export function estimateRows(estimate, data) {
     [model.title],
     [model.answer],
   ];
-  for (const s of [model.ratesLine, model.verdict, model.basis]) if (s) out.push([s]);
+  for (const s of [model.freshness, model.ratesLine, model.verdict, model.basis]) if (s) out.push([s]);
+  if (mode === "personal" && (data.basket.personalRestSourceGap || data.lines.carIns?.sourceGap)) {
+    for (const note of finePrint({ mode, rows, data })) out.push([note]);
+    out.push(["Source", "https://www.bls.gov/news.release/archives/cpi_12102026.htm"]);
+  }
   if (rows == null) return out;
 
   const result = computeResult(rows);
   const shown = new Map([...model.main, ...(model.rest ? [model.rest] : [])].map((r) => [r.id, r.dollars]));
   out.push([], ESTIMATE_HEADER);
   for (const l of result.lines) {
-    out.push([l.label, r2(l.monthly), r2(l.annual), l.rate ?? "", r2(l.yearAgo), r2(l.extra), shown.get(l.id) ?? "", l.note ?? ""]);
+    out.push([l.label, r2(l.monthly), r2(l.annual), l.rate ?? "", r2(l.yearAgo), r2(l.extra), shown.get(l.id) ?? "", [l.note, l.stale ? "Last known price change, not current-month data" : ""].filter(Boolean).join(". ")]);
   }
   for (const x of result.excluded) {
     out.push([

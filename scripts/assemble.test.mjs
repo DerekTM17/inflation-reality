@@ -366,3 +366,20 @@ test("calculatorWarnings: a null riDec (not just a missing level) also names its
   assert.match(basketWarning, /CUUR0000SETB01/);
   assert.doesNotMatch(basketWarning, /CUUR0000SEHA/);
 });
+
+
+test("known November insurance source gap is explicit, and a missing current value remains an unexpected failure", () => {
+  const nov = (raw) => [...raw.filter(o => o.date !== "2025-11-01"), {date:"2026-11-01", value:"300"}];
+  const obs = Object.fromEntries(Object.entries(calcObs).map(([id,raw]) => [id,[...raw,{date:"2026-11-01",value:"300"},{date:"2025-11-01",value:"290"}]]));
+  obs.CUUR0000SETE = nov(obs.CUUR0000SETE.filter(o => o.date !== "2026-11-01"));
+  const fallback = { lines:{carIns:{yoy:-1}}, basket:{personalRestYoy:3,personalRestWeight:17} };
+  const p = assemblePayload({observationsBySeries:obs,catalog:calcCatalog,fallback,generatedAt:"T"});
+  assert.equal(p.referenceMonth,"2026-11");
+  assert.equal(p.lines.carIns.stale,true);
+  assert.equal(p.lines.carIns.sourceGap,"bls-car-insurance-2025-11");
+  assert.equal(p.basket.personalRestStale,true);
+  assert.equal(p.basket.personalRestSourceGap,"bls-car-insurance-2025-11");
+  const missing = assemblePayload({observationsBySeries:{...obs,CUUR0000SETE:[]},catalog:calcCatalog,fallback,generatedAt:"T"});
+  assert.equal(missing.lines.carIns.stale,true);
+  assert.equal(missing.lines.carIns.sourceGap,undefined);
+});

@@ -8,8 +8,11 @@ import * as catalog from "../src/data/catalog.js";
 
 const payload = JSON.parse(readFileSync(new URL("../public/cpi.json", import.meta.url), "utf8"));
 const stale = staleBlsLines(payload, catalog);
-if (stale.length) {
-  console.log(`::error title=BLS calculator lines stale::${stale.join(", ")} used a last known value. Check the BLS_API_KEY secret (renew yearly) and the series ids.`);
+const expected = stale.filter(id => id === "carIns" && payload.referenceMonth === "2026-11" && payload.lines[id].sourceGap === "bls-car-insurance-2025-11");
+if (expected.length) console.log("::warning title=Published BLS comparison gap::Car insurance and personal residual are last-known values: BLS November 2026 Table 1 omits November 2025 insurance.");
+const unexpected = stale.filter(id => !expected.includes(id));
+if (unexpected.length) {
+  console.log(`::error title=BLS calculator lines stale::${unexpected.join(", ")} used a last known value. Check the BLS_API_KEY secret (renew yearly) and the series ids.`);
   process.exit(1);
 }
-console.log("Calculator BLS lines are live.");
+if (!expected.length) console.log("Calculator BLS lines are live.");
