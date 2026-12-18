@@ -52,7 +52,7 @@ export function panelModel({ mode, rows, headlinePct, exShelterPct = null, refer
   const result = computeResult(rows);
   const basisText = personal ? basis(answers) : null;
   const mixedMonths = personal && rows.some(r => r.stale && r.monthly > 0);
-  const freshness = mixedMonths ? "Provisional estimate — includes older price data, not a complete current-month comparison." : null;
+  const freshness = mixedMonths ? "Provisional estimate: includes older price data, not a complete current-month comparison." : null;
 
   if (result.totalAnnual === 0) {
     const dataMissing = result.lines.length === 0 && result.excluded.some((r) => r.missing === "data");

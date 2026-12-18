@@ -131,3 +131,13 @@ test("How it works lists each line's price data, formula and starting amount", (
   assert.match(how[at + 3][0], /^Starting amount: \$160 a month/);
   assert.ok(how.some((r) => /^How the rate is set: The increase you type in\. Through work, it starts at 5\.3%/.test(r[0] ?? "")));
 });
+
+
+test("estimate sheet shows the source gap and stale residual before the totals", () => {
+ const gap = {...data, basket:{...data.basket,personalRestStale:true,personalRestSourceGap:"bls-car-insurance-2025-11"}};
+ const estimate=estimateFor({...emptyAnswers(),answered:{home:"rent"}},gap);
+ const rows=estimateRows(estimate,gap);
+ assert.ok(rows.some(r=>String(r[0]).includes("Provisional estimate")));
+ assert.ok(rows.some(r=>String(r[0]).includes("November 2025 motor vehicle insurance")));
+ assert.match(lineRows(rows).find(r=>r[0]==="Everything else")[7],/Last known/);
+});
