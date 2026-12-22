@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T21:58:13.763Z",
+  "generatedAt": "2026-12-22T14:03:38.671Z",
   "referenceMonth": "2026-11",
   "referenceMonthLabel": "November 2026",
   "headline": {
@@ -230,7 +230,8 @@
     },
     "carIns": {
       "yoy": -4.982857,
-      "stale": true
+      "stale": true,
+      "sourceGap": "bls-car-insurance-2025-11"
     },
     "carUpkeep": {
       "yoy": 6.535452
@@ -293,6 +294,7 @@
     "headlineYoy": 3.677011,
     "personalRestWeight": 17.909439,
     "personalRestYoy": 3.100063,
-    "personalRestStale": true
+    "personalRestStale": true,
+    "personalRestSourceGap": "bls-car-insurance-2025-11"
   }
 }
