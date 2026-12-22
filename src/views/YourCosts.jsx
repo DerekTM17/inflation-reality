@@ -168,7 +168,7 @@ export default function YourCosts({ data, base, onNavigate }) {
     return null;
   };
 
-  const liveText = [model.title, model.answer, model.verdict].filter(Boolean).map(withPeriod).join(" ");
+  const liveText = [model.title, model.answer, model.freshness, model.verdict].filter(Boolean).map(withPeriod).join(" ");
 
   return (
     <>
@@ -218,6 +218,7 @@ export default function YourCosts({ data, base, onNavigate }) {
           onAmount={onAmount}
           onRenewal={onRenewal}
         />
+        {personal && (data.basket.personalRestSourceGap || data.lines.carIns?.sourceGap) && <p className="fine"><a href="https://www.bls.gov/news.release/archives/cpi_12102026.htm" target="_blank" rel="noreferrer">BLS November 2026 CPI release, Table 1 (motor vehicle insurance)</a></p>}
         <div className="fine">
           {fine.map((text) => <p key={text}>{text}</p>)}
         </div>

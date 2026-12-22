@@ -93,6 +93,7 @@ export default function ResultStrip({ model, mix, personal, wide, hover, highlig
               ? <CountUp value={model.total} duration={350} format={(v) => answerSentence(roundToStep(v, 50), { lower: !personal })} />
               : model.answer}
           </p>
+          {model.freshness && <p className="rates" role="status">{model.freshness}</p>}
           {average && (
             <button type="button" className="text-btn pointer" onClick={onAnswerQuestions}>
               That's the average. Answer four questions to see yours.

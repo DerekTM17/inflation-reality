@@ -92,6 +92,9 @@ export function assemblePayload({ observationsBySeries, catalog, fallback, gener
     ? calculatorLines(obs, catalog, refDate, fb.lines)
     : null;
   const basket = catalog.BASKET ? averageBasket(obs, catalog.BASKET, refDate, headObs, fb.basket, catalog.CALC_LINES) : null;
+  if (basket?.personalRestStale && lines?.carIns?.sourceGap && catalog.BASKET.insideRest?.some(i => i.id === 'carIns')) {
+    basket.personalRestSourceGap = lines.carIns.sourceGap;
+  }
 
   return {
     generatedAt,
@@ -122,7 +125,17 @@ function calculatorLines(obs, catalog, refDate, fbLines) {
       ? { yoy: fbLines?.[id]?.yoy ?? null, stale: true }
       : { yoy: round6(yoy) };
   };
-  for (const l of catalog.CALC_LINES || []) set(l.id, refDate ? yoyAt(obs(l.seriesId), refDate) : null);
+  for (const l of catalog.CALC_LINES || []) {
+    const series = obs(l.seriesId);
+    set(l.id, refDate ? yoyAt(series, refDate) : null);
+    // BLS November 2026 CPI release Table 1 explicitly omits Nov 2025 motor
+    // vehicle insurance and its 12-month change. Only classify the exact gap
+    // when the current observation is present; API failures remain failures.
+    if (l.seriesId === "CUUR0000SETE" && refDate === "2026-11-01"
+      && valueAt(series, refDate) > 0 && valueAt(series, "2025-11-01") == null) {
+      lines[l.id].sourceGap = "bls-car-insurance-2025-11";
+    }
+  }
 
   // Combos roll their parts' December weights forward the same way the basket does, so they
   // need BASKET.riYear for the December date. A catalog with CALC_COMBOS but no BASKET leaves
@@ -245,6 +258,7 @@ export function calculatorWarnings(payload, catalog, observationsBySeries, maxRe
   const out = [];
   const stale = Object.entries(payload?.lines || {}).filter(([, v]) => v.stale).map(([id]) => id);
   if (stale.length) out.push(`Calculator lines on a last known value: ${stale.join(", ")}`);
+  if (payload?.lines?.carIns?.sourceGap === 'bls-car-insurance-2025-11') out.push('BLS did not publish the November 2025 motor vehicle insurance comparison; November 2026 year-over-year insurance and the personal residual cannot be recalculated from the published data.');
   const b = payload?.basket;
   if (!b || b.stale) {
     let ids = [];
